@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Plot v1 vs v2 vs v3 from results/results.csv -> media/comparison.png"""
+"""Plot v1 vs v2 vs v3 from results.csv -> comparison.png"""
 import csv
 import os
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-rows = list(csv.DictReader(open(os.path.join(ROOT, 'results', 'results.csv'))))
+ROOT = os.path.dirname(os.path.abspath(__file__))
+rows = list(csv.DictReader(open(os.path.join(ROOT, 'results.csv'))))
 
 # Use the runs that have state_switches (same metrics version) for each version
 pick = {('v1', '0.5'): 'v1_safe0.5_run2', ('v1', '0.7'): 'v1_safe0.7_run2',
@@ -56,6 +56,6 @@ fig.legend(handles, ['v1: reactive, no memory', 'v2: + state machine & hysteresi
            loc='upper center', ncol=3, frameon=False, bbox_to_anchor=(0.5, 1.0),
            labelcolor=TEXT)
 fig.tight_layout(rect=(0, 0, 1, 0.95), h_pad=2.5)
-out = os.path.join(ROOT, 'media', 'comparison.png')
+out = os.path.join(ROOT, 'comparison.png')
 fig.savefig(out, facecolor='white')
 print('saved', out)

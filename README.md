@@ -9,7 +9,7 @@ two failure modes in my first controller and fixed them one at a time:
 - **v3**: replaced the cone-shaped "front" check with a robot-width corridor,
   which stopped it from turning away from obstacles that weren't in its path.
 
-![Demo: Gazebo simulation and RViz LiDAR view side by side](media/demo.gif)
+![Demo: Gazebo simulation and RViz LiDAR view side by side](demo.gif)
 
 *Left: Gazebo simulation. Right: RViz showing the robot's live 2D LiDAR scan (3x speed).*
 
@@ -19,7 +19,7 @@ two failure modes in my first controller and fixed them one at a time:
 
 ## Results at a glance
 
-![v1 vs v2 vs v3 comparison](media/comparison.png)
+![v1 vs v2 vs v3 comparison](comparison.png)
 
 With a 0.7 m safe distance (2-minute runs):
 
@@ -159,7 +159,7 @@ distance again.
 - **Trade-off:** v3 passes closer to obstacles beside its path. If more side
   clearance were needed, the corridor could be widened at the cost of distance.
 
-Raw data: [`results/results.csv`](results/results.csv)
+Raw data: [`results.csv`](results.csv)
 
 ---
 
@@ -220,7 +220,7 @@ rviz2 --ros-args -p use_sim_time:=true
 
 **Regenerate the chart**
 ```bash
-python3 scripts/plot_results.py
+python3 plot_results.py
 ```
 
 ---
@@ -232,7 +232,8 @@ obstacle_avoider.py      # v1: reactive controller (decides from the current sca
 obstacle_avoider_v2.py   # v2: + state machine, direction commitment, hysteresis
 obstacle_avoider_v3.py   # v3: + robot-width corridor check instead of a cone
 metrics.py               # evaluator: distance, near-collisions, clearance, stuck time, switches
-results/results.csv      # all measured runs
-scripts/plot_results.py  # builds media/comparison.png
-media/                   # demo GIF and comparison chart
+results.csv              # all measured runs
+plot_results.py          # builds comparison.png from results.csv
+comparison.png           # v1 vs v2 vs v3 chart
+demo.gif                 # demo recording (Gazebo + RViz)
 ```
